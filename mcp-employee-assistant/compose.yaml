@@ -1,0 +1,70 @@
+services:
+  employee-server:
+    image: employee-mcp:local
+    container_name: employee-server
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+      HOST: "0.0.0.0"
+      DB_PATH: "/data/employees.db"
+
+      KEYCLOAK_URL: "http://localhost:8080"
+      KEYCLOAK_INTERNAL_URL: "http://keycloak:8080"
+
+    volumes:
+      - employee-db-data:/data
+      - ./certs:/app/certs:ro
+
+    networks:
+      - employee-network
+
+  department-server:
+    image: department-mcp:local
+    container_name: department-server
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8001:8001"
+
+    environment:
+      HOST: "0.0.0.0"
+      DB_PATH: "/data/employees.db"
+      KEYCLOAK_URL: "http://localhost:8080"
+      KEYCLOAK_INTERNAL_URL: "http://keycloak:8080"
+
+    volumes:
+      - employee-db-data:/data
+      - ./certs:/app/certs:ro
+
+    networks:
+      - employee-network
+  hr-policy-server:
+    image: hr-policy-mcp:local
+    container_name: hr-policy-server
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8002:8002"
+
+    environment:
+      HOST: "0.0.0.0"
+      KEYCLOAK_URL: "http://localhost:8080"
+      KEYCLOAK_INTERNAL_URL: "http://keycloak:8080"
+
+    volumes:
+      - ./certs:/app/certs:ro
+
+    networks:
+      - employee-network
+
+volumes:
+  employee-db-data:
+    external: true
+
+networks:
+  employee-network:
+    external: true

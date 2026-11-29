@@ -1,14 +1,28 @@
 import jwt
 from jwt import PyJWKClient
 from jwt.exceptions import PyJWKClientError
+import os
 
-KEYCLOAK_URL = "http://localhost:8080"
 REALM_NAME = "mcp-employee"
 
-ISSUER = f"{KEYCLOAK_URL}/realms/{REALM_NAME}"
-JWKS_URL = f"{ISSUER}/protocol/openid-connect/certs"
-
 EXPECTED_AUDIENCE = "mcp-api"
+
+KEYCLOAK_URL = os.getenv(
+    "KEYCLOAK_URL",
+    "http://localhost:8080"
+)
+
+KEYCLOAK_INTERNAL_URL = os.getenv(
+    "KEYCLOAK_INTERNAL_URL",
+    KEYCLOAK_URL
+)
+
+ISSUER = f"{KEYCLOAK_URL}/realms/{REALM_NAME}"
+
+JWKS_URL = (
+    f"{KEYCLOAK_INTERNAL_URL}/realms/"
+    f"{REALM_NAME}/protocol/openid-connect/certs"
+)
 
 # Fetch and cache Keycloak public signing keys
 jwks_client = PyJWKClient(

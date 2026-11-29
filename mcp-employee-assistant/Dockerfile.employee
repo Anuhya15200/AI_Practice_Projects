@@ -1,0 +1,28 @@
+# 1. Python base image
+FROM python:3.13-slim
+
+# 2. Set working directory
+WORKDIR /app
+
+# 3. Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# 4. Copy dependency files
+COPY pyproject.toml uv.lock ./
+
+# 5. Install dependencies
+RUN uv sync --frozen --no-dev --no-install-project
+
+# 6. Copy application files
+COPY database/ ./database/
+COPY server.py security.py jwt_validator.py exceptions.py logging_config.py ./
+
+# 7. Configure Python
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONUNBUFFERED=1
+
+# 8. Expose application port
+EXPOSE 8000
+
+# 9. Start Employee MCP Server
+CMD ["python", "server.py"]

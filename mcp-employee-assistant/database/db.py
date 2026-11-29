@@ -1,8 +1,14 @@
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
+import os
 
-DB_PATH = Path(__file__).resolve().parent / "employees.db"
+DB_PATH = Path(
+    os.getenv(
+        "DB_PATH",
+        str(Path(__file__).resolve().parent / "employees.db")
+    )
+)
 
 
 @contextmanager

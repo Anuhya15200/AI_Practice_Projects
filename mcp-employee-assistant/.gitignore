@@ -5,3 +5,7 @@ __pycache__/
 
 # TLS certificates and private keys
 certs/*.pem
+
+# Logs
+logs/
+*.log

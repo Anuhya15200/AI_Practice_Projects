@@ -2,6 +2,7 @@ import logging
 import time
 
 import uvicorn
+import os
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
@@ -334,7 +335,7 @@ if __name__ == "__main__":
 
     uvicorn.run(
         app,
-        host="127.0.0.1",
+        host=os.getenv("HOST", "127.0.0.1"),
         port=8002,
         ssl_keyfile="certs/server-key.pem",
         ssl_certfile="certs/server-cert.pem"

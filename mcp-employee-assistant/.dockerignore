@@ -1,0 +1,24 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Git
+.git/
+.gitignore
+
+# Environment secrets
+.env
+
+# Logs
+logs/
+*.log
+
+# TLS certificates and private keys
+certs/*.pem
+
+# Local database file
+database/*.db
+
+# macOS files
+.DS_Store

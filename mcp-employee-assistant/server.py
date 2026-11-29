@@ -3,6 +3,7 @@ import sqlite3
 import time
 import math
 from typing import Optional
+import os
 
 import uvicorn
 
@@ -681,9 +682,9 @@ if __name__ == "__main__":
     )
 
     uvicorn.run(
-        app,
-        host="127.0.0.1",
-        port=8000,
-        ssl_keyfile="certs/server-key.pem",
-        ssl_certfile="certs/server-cert.pem"
-    )
+    app,
+    host=os.getenv("HOST", "127.0.0.1"),
+    port=8000,
+    ssl_keyfile="certs/server-key.pem",
+    ssl_certfile="certs/server-cert.pem"
+)
