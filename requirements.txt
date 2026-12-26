@@ -1,0 +1,8 @@
+sentence-transformers
+faiss-cpu
+pymupdf
+ollama
+streamlit
+fastapi
+uvicorn
+numpy
